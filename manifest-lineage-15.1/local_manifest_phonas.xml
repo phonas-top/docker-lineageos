@@ -1,8 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
+  <!-- Remotes -->
+  <!--remote name="omni" fetch="https://github.com/omnirom" /-->
+  <!--remote name="lineage" fetch="https://github.com/LineageOS" /-->
 
-  <!-- Huawei Honor 4X Repositories -->
-  <!--project path="kernel/huawei/msm8916" name="LineageOS/android_kernel_huawei_msm8916" remote="github" revision="lineage-15.1"/-->
+  <!-- Replace AOSP/Lineage recovery with TWRP 8.1 -->
+  <remove-project name="LineageOS/android_bootable_recovery" />
+  <!-- project path="bootable/recovery" name="android_bootable_recovery" remote="twrp" revision="android-8.1" /-->
+  <project path="bootable/recovery" name="omnirom/android_bootable_recovery" remote="github" revision="android-8.1" groups="pdk-cw-fs"/>
+
+  <!-- Common TWRP / OmniROM dependencies for 8.1 -->
+  <!-- project path="external/busybox" name="android_external_busybox" remote="omni" revision="android-8.1" /-->
+  <project path="external/busybox" name="omnirom/android_external_busybox" remote="github" revision="android-8.1" />
+  <!-- project path="external/exfat" name="android_external_exfat" remote="lineage" revision="lineage-15.1" /-->
+  <!-- project path="external/exfat" name="LineageOS/android_external_exfat" remote="github" revision="lineage-15.1" /-->
+  <!-- project path="external/fuse" name="android_external_fuse" remote="lineage" revision="lineage-15.1" /-->
+  <!-- project path="external/fuse" name="LineageOS/android_external_fuse" remote="github" revision="lineage-15.1" /-->
+  <!-- project path="external/ntfs-3g" name="android_external_ntfs-3g" remote="lineage" revision="lineage-15.1" /-->
+  <!-- project path="external/ntfs-3g" name="LineageOS/android_external_ntfs-3g" remote="github" revision="lineage-15.1" /-->
+
+  <!-- Huawei Cherry Device Tree, Kernel, and Common msm8916 Dependencies -->
+  <!-- Note: Update the GitHub owner/revision below to match your preferred cherry tree -->
+  <project path="device/huawei/cherry" name="david921518/LineageOS_android_device_huawei_cherry" remote="github" revision="lineage-15.1-twrp-8.1" />
+  <project path="device/huawei/msm8916-common" name="LineageOS/android_device_huawei_msm8916-common" remote="github" revision="lineage-15.1" />
+  <project path="device/cyanogen/msm8916-common" name="LineageOS/android_device_cyanogen_msm8916-common" remote="github" revision="lineage-15.1" />
+  <project path="kernel/huawei/msm8916" name="LineageOS/android_kernel_huawei_msm8916" remote="github" revision="lineage-15.1" />
+  <project path="device/qcom/common" name="LineageOS/android_device_qcom_common" remote="github" revision="lineage-15.1" />
   <project path="vendor/huawei" name="TheMuppets/proprietary_vendor_huawei" remote="github" revision="lineage-15.1" />
-
 </manifest>
